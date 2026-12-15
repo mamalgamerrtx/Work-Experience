@@ -765,6 +765,21 @@ img {
   }
 }
 
+@media (max-width: 930px) {
+  .site-header--home .container {
+    flex-wrap: wrap;
+  }
+
+  .site-header--home .nav-links {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .site-header--home nav {
+    min-width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
