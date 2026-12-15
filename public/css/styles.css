@@ -755,6 +755,31 @@ img {
   padding-top: 24px;
 }
 
+@media (max-width: 1080px) {
+  .hero-media {
+    max-width: 100%;
+  }
+
+  .hero-inner {
+    flex-direction: column-reverse;
+  }
+}
+
+@media (max-width: 930px) {
+  .site-header--home .container {
+    flex-wrap: wrap;
+  }
+
+  .site-header--home .nav-links {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .site-header--home nav {
+    min-width: 100%;
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -789,6 +814,10 @@ img {
 
   .footer-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .playbook-grid {
+    grid-template-columns: 1fr;
   }
 }
 
