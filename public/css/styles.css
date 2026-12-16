@@ -654,6 +654,14 @@ img {
 
 /* Contact */
 
+.hp-field {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .contact-layout {
   display: grid;
   grid-template-columns: 3fr 2fr;
