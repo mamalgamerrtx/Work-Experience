@@ -4,12 +4,30 @@ const { sendToSupport } = require('./support');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const MIN_FILL_TIME_MS = 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, '..', 'public'), { extensions: ['html'] }));
 
+app.get('/contact/start', (req, res) => {
+  res.json({ startedAt: Date.now() });
+});
+
 app.post('/contact', (req, res) => {
+  // Honeypot: humans can't see this field, so only bots fill it in.
+  if (req.body.website) {
+    console.log('[spam] Dropped submission: honeypot filled in');
+    return res.json({ ok: true });
+  }
+
+  // Timing: humans need more than 3 seconds to fill in the form.
+  const startedAt = Number(req.body.startedAt);
+  if (!startedAt || Date.now() - startedAt < MIN_FILL_TIME_MS) {
+    console.log('[spam] Dropped submission: sent too fast');
+    return res.json({ ok: true });
+  }
+
   const name = (req.body.name || '').trim();
   const email = (req.body.email || '').trim();
   const message = (req.body.message || '').trim();

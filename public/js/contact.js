@@ -1,6 +1,12 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
+fetch('/contact/start')
+  .then((response) => response.json())
+  .then(({ startedAt }) => {
+    form.elements.startedAt.value = startedAt;
+  });
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 
